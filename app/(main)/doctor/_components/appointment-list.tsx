@@ -5,7 +5,7 @@ import { getDoctorAppointments } from '@/actions/doctor'
 import { useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Calendar, } from 'lucide-react'
-import { AppintmentCard } from '@/components/AppintmentCard'
+import { AppointmentCard } from '@/components/AppointmentCard'
 
 const DoctorAppointmentsList = ({ appointments: initialAppointments = [] }: { appointments: Appointment[] }) => {
     const { loading, data, fn: fetchAppointments } = useFetch(getDoctorAppointments);
@@ -16,37 +16,42 @@ const DoctorAppointmentsList = ({ appointments: initialAppointments = [] }: { ap
 
 
     return (
-        <Card className='border-emerald-900/20'>
-            <CardHeader>
+        <Card className='border-slate-800 bg-slate-900/40 backdrop-blur-md shadow-xl'>
+            <CardHeader className="border-b border-slate-800/50 pb-4">
                 <CardTitle className='text-xl font-bold text-white flex items-center'>
-                    <Calendar className='h-5 w-5 mr-2 text-emerald-400' />
+                    <div className="p-2 bg-emerald-500/10 rounded-lg mr-3">
+                        <Calendar className='h-5 w-5 text-emerald-400' />
+                    </div>
                     Upcoming Appointments
                 </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-6">
                 {loading ? (
-                    <div>
-                        <p className='text-muted-foreground'>Loading...</p>
+                    <div className="flex justify-center py-8">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-500"></div>
                     </div>
                 ) : appointments.length > 0 ? (
                     <div className='space-y-4'>
                         {appointments.map((appointment) => (
-                            <AppintmentCard
-                                key={appointment.id}
-                                appointment={appointment}
-                                userRole="DOCTOR"
-                                refetchAppointments={fetchAppointments}
-                            />
+                            <div key={appointment.id} className="transform transition-all duration-300 hover:scale-[1.01]">
+                                <AppointmentCard
+                                    appointment={appointment}
+                                    userRole="DOCTOR"
+                                    refetchAppointments={fetchAppointments}
+                                />
+                            </div>
                         ))}
                     </div>
 
                 ) : (
-                    <div className='text-center py-8'>
-                        <Calendar className='h-12 w-12 mx-auto text-muted-foreground mb-3' />
-                        <h3 className='text-xl font-medium text-white mb-3'>No upcoming appointments</h3>
-                        <p className="text-muted-foreground">
+                    <div className='flex flex-col items-center justify-center py-12 text-center'>
+                        <div className='h-16 w-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700'>
+                            <Calendar className='h-8 w-8 text-slate-500' />
+                        </div>
+                        <h3 className='text-lg font-medium text-white mb-2'>No upcoming sessions</h3>
+                        <p className="text-slate-400 max-w-sm">
                             You don&apos;t have any scheduled appointments yet. Make sure
-                            you&apos;ve set your availability to allow patients to book.
+                            your availability is up to date.
                         </p>
                     </div>
                 )}

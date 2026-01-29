@@ -6,8 +6,8 @@ import { PricingTable } from "@clerk/nextjs";
 
 const Pricing = () => {
     return (
-        <Card className="border-emerald-900/30 shadow-lg bg-gradient-to-b from-emerald-950/30 to-transparent">
-            <CardContent className="p-6 md:p-8">
+        <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-md shadow-2xl transition-all duration-300 hover:border-emerald-500/20 hover:shadow-emerald-900/10">
+            <CardContent className="p-0">
                 <PricingTable
                     checkoutProps={{
                         appearance: {

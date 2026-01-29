@@ -51,28 +51,47 @@ export function AppointmentForm({ doctorId, slot, onBack, onComplete }: Appointm
     }, [data]);
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="bg-muted/20 p-4 rounded-lg border border-emerald-900/20 space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-6 animate-fade-in">
+            <div className="bg-slate-950/50 p-6 rounded-xl border border-slate-800 space-y-4">
                 <div className="flex items-center">
-                    <Calendar className="h-5 w-5 text-emerald-400 mr-2" />
-                    <span className="text-white font-medium">
-                        {format(new Date(slot.startTime), "EEEE, MMMM d, yyyy")}
-                    </span>
+                    <div className="p-2 bg-emerald-500/10 rounded-lg mr-3">
+                        <Calendar className="h-5 w-5 text-emerald-400" />
+                    </div>
+                    <div>
+                        <p className="text-xs text-slate-500 uppercase tracking-wider font-medium">Date</p>
+                        <span className="text-white font-medium">
+                            {format(new Date(slot.startTime), "EEEE, MMMM d, yyyy")}
+                        </span>
+                    </div>
                 </div>
+
+                <div className="h-px bg-slate-800/50 w-full" />
+
                 <div className="flex items-center">
-                    <Clock className="h-5 w-5 text-emerald-400 mr-2" />
-                    <span className="text-white">{slot.formatted}</span>
+                    <div className="p-2 bg-emerald-500/10 rounded-lg mr-3">
+                        <Clock className="h-5 w-5 text-emerald-400" />
+                    </div>
+                    <div>
+                        <p className="text-xs text-slate-500 uppercase tracking-wider font-medium">Time</p>
+                        <span className="text-white font-medium">{slot.formatted}</span>
+                    </div>
                 </div>
+
+                <div className="h-px bg-slate-800/50 w-full" />
+
                 <div className="flex items-center">
-                    <CreditCard className="h-5 w-5 text-emerald-400 mr-2" />
-                    <span className="text-muted-foreground">
-                        Cost: <span className="text-white font-medium">2 credits</span>
-                    </span>
+                    <div className="p-2 bg-emerald-500/10 rounded-lg mr-3">
+                        <CreditCard className="h-5 w-5 text-emerald-400" />
+                    </div>
+                    <div>
+                        <p className="text-xs text-slate-500 uppercase tracking-wider font-medium">Cost</p>
+                        <span className="text-slate-200 font-medium">2 credits</span>
+                    </div>
                 </div>
             </div>
 
-            <div className="space-y-2">
-                <Label htmlFor="description">
+            <div className="space-y-3">
+                <Label htmlFor="description" className="text-slate-300 ml-1">
                     Describe your medical concern (optional)
                 </Label>
                 <Textarea
@@ -80,29 +99,28 @@ export function AppointmentForm({ doctorId, slot, onBack, onComplete }: Appointm
                     placeholder="Please provide any details about your medical concern or what you'd like to discuss in the appointment..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="bg-background border-emerald-900/20 h-32"
+                    className="bg-slate-950/30 border-slate-800 focus:border-emerald-500/50 min-h-32 resize-none text-slate-200 placeholder:text-slate-600 rounded-xl"
                 />
-                <p className="text-sm text-muted-foreground">
-                    This information will be shared with the doctor before your
-                    appointment.
+                <p className="text-xs text-slate-500 ml-1">
+                    * This information will be securely shared with the doctor.
                 </p>
             </div>
 
-            <div className="flex justify-between pt-2">
+            <div className="flex justify-between pt-4">
                 <Button
                     type="button"
-                    variant="outline"
+                    variant="ghost"
                     onClick={onBack}
                     disabled={loading}
-                    className="border-emerald-900/30"
+                    className="text-slate-400 hover:text-white hover:bg-slate-800"
                 >
                     <ArrowLeft className="mr-2 h-4 w-4" />
-                    Change Time Slot
+                    Back
                 </Button>
                 <Button
                     type="submit"
                     disabled={loading}
-                    className="bg-emerald-600 hover:bg-emerald-700"
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white min-w-40 shadow-lg shadow-emerald-900/20"
                 >
                     {loading ? (
                         <>

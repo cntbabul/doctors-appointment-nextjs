@@ -9,15 +9,9 @@ export const metadata = {
 
 const DoctorDashboardLayout = ({ children }: { children: React.ReactNode }) => {
     return (
-        <div className='container mx-auto px-4 py-8' >
-            <PageHeader
-                title="Doctor Dashboard"
-                icon={< Stethoscope />}
-                backLink="/"
-                backLabel="Back to Home"
-            />
+        <>
             {children}
-        </div>
+        </>
     )
 }
 
